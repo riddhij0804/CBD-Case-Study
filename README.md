@@ -1,18 +1,18 @@
 
-# ArtChain — Simple Blockchain Art Marketplace (Flask)
+# ArtChain — Blockchain Art Registry (Flask)
 
-This Flask application simulates an NFT-style art marketplace using a simple custom blockchain (no external blockchains, no Web3).
+A lightweight Flask web application that demonstrates secure ownership tracking, provenance, and transfer mechanisms for artworks using a custom on-site blockchain.
 
 Features
-- Custom `Blockchain` with proof-of-work (difficulty 3)
-- Register artworks (creates a certificate ID = artwork hash)
-- Transfer ownership (each transfer is a new block)
-- Provenance / transaction history per artwork
-- Blockchain explorer showing raw blocks
-- Modern Bootstrap-based UI and simple animations
+- Custom `Blockchain` with proof-of-work (configurable difficulty)
+- Register artworks (generates a SHA-256 certificate ID)
+- Transfer ownership with cryptographic signature verification
+- Full provenance / transaction history per artwork
+- Blockchain explorer showing block details and integrity validation
+- Responsive Bootstrap-based UI with image support
 
 Run
-1. Create and activate a Python virtualenv
+1. Create and activate a Python virtual environment
 
 ```bash
 python3 -m venv venv
@@ -21,8 +21,9 @@ pip install -r requirements.txt
 python app.py
 ```
 
-2. Open http://127.0.0.1:5000 in your browser
+2. Open http://127.0.0.1:8000 in your browser (or set `PORT` env var)
 
 Notes
-- This project is educational. It demonstrates immutability, provenance, and ownership tracking with a simplified blockchain model.
-- Artwork files are not stored; instead, metadata and a generated hash represent the digital asset (simulating decentralized storage).
+- This project is intended for educational and demonstration purposes to explain blockchain concepts such as immutability, provenance, and cryptographic authorization.
+- Artwork image files are stored locally under `static/uploads/` and referenced by content hash (the certificate ID). Do not use this storage approach in production without proper security and storage hardening.
+- For production use, private keys should never be submitted to the server. The app includes an option to sign on-server for convenience; replace this with client-side signing or wallet integration for real deployments.
