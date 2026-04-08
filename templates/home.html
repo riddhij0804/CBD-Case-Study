@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="display-5 fw-bold">ArtChain — Provenance for Art & Collectibles</h1>
+        <p class="lead text-muted">Secure ownership records, immutable provenance, and transparent transfers — presented in a clean marketplace experience powered by a simple on-site blockchain.</p>
+        <div class="mt-4">
+          <a class="btn btn-primary btn-lg me-2" href="/market">Browse Marketplace</a>
+          <a class="btn btn-outline-secondary btn-lg" href="/add">Register Artwork</a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <div class="hero-card p-4 shadow-sm">
+          {% if featured and featured.image_filename %}
+            <img src="{{ url_for('static', filename='uploads/' + featured.image_filename) }}" class="img-fluid rounded mb-3" alt="{{ featured.title }}">
+            <div class="text-start">
+              <div class="h5 mb-1">{{ featured.title }}</div>
+              <div class="small text-muted">by {{ featured.artist }} — <span class="mono">{{ featured.artwork_hash[:12] }}...</span></div>
+            </div>
+          {% else %}
+            <div class="placeholder-art mb-3"></div>
+            <div class="text-start">
+              <div class="h5 mb-1">The Last Sunrise</div>
+              <div class="small text-muted">by Jane Doe — <span class="mono">Certificate: ab12cd34ef56...</span></div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-5">
+      <div class="col-md-4">
+        <div class="feature-card p-3 text-center shadow-sm">
+          <div class="mb-2 display-6">🔗</div>
+          <h5>Immutable Records</h5>
+          <p class="small text-muted">Each artwork and transfer is recorded on-chain with a verifiable certificate ID.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card p-3 text-center shadow-sm">
+          <div class="mb-2 display-6">🛡️</div>
+          <h5>Verified Ownership</h5>
+          <p class="small text-muted">Ownership history and provenance are visible to prevent fraud and for verification.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card p-3 text-center shadow-sm">
+          <div class="mb-2 display-6">📜</div>
+          <h5>Blockchain Explorer</h5>
+          <p class="small text-muted">Inspect the full block history and transaction details in the built-in explorer.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

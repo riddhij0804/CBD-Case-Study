@@ -1,0 +1,42 @@
+body { background: #f8f9fb; }
+.art-card { transition: transform .18s ease, box-shadow .18s ease; }
+.art-card:hover { transform: translateY(-6px); box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace; }
+.verified { color: #198754; font-weight:600; }
+.timeline li::before { content: ''; display:inline-block; width:8px; height:8px; background:#0d6efd; border-radius:50%; margin-right:8px; }
+.text-truncate { max-height:3.6em; overflow:hidden; }
+
+/* small responsive tweaks */
+@media (max-width:767px) {
+  .art-card { margin-bottom: 1rem; }
+}
+
+/* Hero styles */
+.hero { background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); }
+.hero-card { border-radius: 12px; background: linear-gradient(180deg,#ffffff,#fbfdff); }
+.placeholder-art { width:100%; height:160px; border-radius:8px; background: linear-gradient(135deg,#e9eefc,#fdf2f8); box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
+.feature-card { border-radius:10px; background: #fff; }
+.display-6 { font-size: 2rem; }
+
+/* Small card placeholder for marketplace */
+.placeholder-art { min-height:120px; }
+
+/* Navbar custom color and spacing */
+.navbar-artchain { background: linear-gradient(90deg,#3b0b3b 0%, #5a1f4a 100%); }
+.navbar-artchain .navbar-brand { font-weight:700; color:#fff; }
+.navbar-artchain .nav-link { color: rgba(255,255,255,.95); }
+.navbar-artchain .nav-link:hover { color: #fff; background: rgba(255,255,255,0.04); border-radius:6px; }
+.brand-mark { font-size:1.25rem; }
+
+/* color tweaks for buttons and badges */
+.btn-primary { background-color: #ebb7e8; border-color: #ebb7e8; color: #3b0b3b; }
+.btn-primary:hover, .btn-primary:focus { background-color: #e6aae0; border-color: #e6aae0; color: #3b0b3b; }
+.badge.bg-info { background-color: #fde6f8; color: #3b0b3b; }
+
+/* spacing tweaks */
+.hero { padding-top: 3rem; padding-bottom: 3rem; background: linear-gradient(180deg,#fff6fb 0%, #fff0f7 100%); }
+.card { border: none; }
+
+/* adjust placeholder art to pink tones */
+.placeholder-art { background: linear-gradient(135deg,#fde9f9,#fff0f7); }
+

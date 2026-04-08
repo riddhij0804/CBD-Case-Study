@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3">Marketplace</h1>
+  <a class="btn btn-primary" href="/add">Register New Artwork</a>
+</div>
+
+<div class="row g-4">
+  {% if artworks %}
+    {% for a in artworks %}
+      <div class="col-md-4">
+        <div class="card art-card h-100 shadow-sm">
+          <div class="card-body">
+            {% if a.image_filename %}
+              <img src="{{ url_for('static', filename='uploads/' + a.image_filename) }}" class="img-fluid rounded mb-3" alt="{{ a.title }}">
+            {% else %}
+              <div class="placeholder-art mb-3"></div>
+            {% endif %}
+            <h5 class="card-title">{{ a.title }}</h5>
+            <h6 class="card-subtitle mb-2 text-muted">by {{ a.artist }}</h6>
+            <p class="card-text small text-truncate">{{ a.description or 'No description provided.' }}</p>
+            <p class="mb-1"><strong>Owner:</strong> {{ a.owner }}</p>
+            <p class="mb-1"><strong>Certificate:</strong> <span class="mono">{{ a.artwork_hash[:12] }}</span></p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <a href="/artwork/{{ a.artwork_hash }}" class="btn btn-outline-primary btn-sm">View</a>
+              <a href="/transfer/{{ a.artwork_hash }}" class="btn btn-success btn-sm">Transfer</a>
+            </div>
+          </div>
+          <div class="card-footer small text-muted d-flex justify-content-between align-items-center">
+            <span class="badge bg-info text-dark">On-chain Verified</span>
+            <span class="verified">✔ Verified Ownership</span>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="col-12"><div class="alert alert-secondary">No artworks registered yet. Add one to get started.</div></div>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="card-title">Register New Artwork</h3>
+        <form action="/register" method="post" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input class="form-control" name="title" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Artist</label>
+            <input class="form-control" name="artist" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Current Owner</label>
+            <input class="form-control" name="owner" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" name="description" rows="4"></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Artwork Image (optional)</label>
+            <input class="form-control" type="file" name="image" accept="image/*">
+            <div class="form-text">Images are stored locally and referenced by a content hash (Digital Certificate).</div>
+          </div>
+          <button class="btn btn-primary">Register on-chain</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

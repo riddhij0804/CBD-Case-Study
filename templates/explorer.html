@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-4">Blockchain Explorer</h3>
+<div class="mb-3 d-flex justify-content-end">
+  <a class="btn btn-primary btn-sm me-2" href="/validate">Validate Chain</a>
+  <a class="btn btn-outline-secondary btn-sm" href="/market">Back to Marketplace</a>
+</div>
+<div class="list-group">
+  {% for b in blocks %}
+    <div class="list-group-item list-group-item-action mb-3 shadow-sm">
+      <div class="d-flex w-100 justify-content-between">
+        <h5 class="mb-1">Block #{{ b.index }} {% if b.title != 'Genesis Block' %}- {{ b.title }}{% endif %}</h5>
+        <small class="text-muted">{{ b.timestamp }}</small>
+      </div>
+      <p class="mb-1 small text-muted">Artist: {{ b.artist }} | Owner: {{ b.owner }} {% if b.previous_owner %}| Prev Owner: {{ b.previous_owner }}{% endif %}</p>
+      {% if b.image_filename %}
+        <div class="mb-2"><img src="{{ url_for('static', filename='uploads/' + b.image_filename) }}" style="max-height:80px;" class="rounded"></div>
+        <div class="mono small">Image Hash: {{ b.image_hash }}</div>
+      {% endif %}
+      <div class="mono small">Artwork Hash: {{ b.artwork_hash }}</div>
+      <div class="mt-2 small text-muted">Prev: {{ b.previous_hash[:20] }}... | Hash: {{ b.current_hash[:20] }}... | Nonce: {{ b.nonce }}</div>
+      {% if b.signature %}
+        <div class="small mt-1">Signature: <span class="mono">{{ b.signature[:24] }}...</span></div>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

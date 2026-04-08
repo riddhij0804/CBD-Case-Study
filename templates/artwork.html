@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h2>{{ artwork.title }}</h2>
+        <h6 class="text-muted">by {{ artwork.artist }}</h6>
+        {% if artwork.image_filename %}
+          <img src="{{ url_for('static', filename='uploads/' + artwork.image_filename) }}" class="img-fluid rounded my-3" alt="{{ artwork.title }}">
+          <p class="small text-muted">Image Hash: <span class="mono">{{ artwork.image_hash }}</span></p>
+        {% endif %}
+        <p class="mt-3">{{ artwork.description or 'No description.' }}</p>
+        <p><strong>Current Owner:</strong> {{ artwork.owner }}</p>
+        <p><strong>Digital Certificate ID:</strong> <span class="mono">{{ artwork.artwork_hash }}</span></p>
+        <p><span class="badge bg-success">On-chain Verified</span></p>
+        <div class="mt-3">
+          <a class="btn btn-outline-primary" href="/transfer/{{ artwork.artwork_hash }}">Transfer Ownership</a>
+          <a class="btn btn-outline-secondary" href="/explorer">View Blockchain</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5>Transaction History</h5>
+        <ul class="timeline list-unstyled mt-3">
+          {% for b in history %}
+            <li class="mb-3">
+              <div class="fw-bold">#{{ b.index }} — {{ b.timestamp }}</div>
+              <div class="small text-muted">Owner: {{ b.owner }} {% if b.previous_owner %}| Prev: {{ b.previous_owner }}{% endif %} | Nonce: {{ b.nonce }}</div>
+              <div class="mono mt-1">Block Hash: {{ b.current_hash[:32] }}...</div>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body small text-muted">
+        <h6>Provenance</h6>
+        <p>Artwork provenance is recorded on-chain. Each transfer creates an immutable record and links to the previous block.</p>
+        <p><strong>Status:</strong> <span class="badge bg-info text-dark">Verified Ownership</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

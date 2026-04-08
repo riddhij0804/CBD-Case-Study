@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ArtChain Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-artchain shadow">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="/">
+          <span class="brand-mark me-2">🎨</span>
+          <span>ArtChain</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link px-3" href="/">Home</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="/market">Marketplace</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="/add">Add Artwork</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="/explorer">Blockchain Explorer</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, msg in messages %}
+            <div class="alert alert-{{category}}">{{msg}}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-light py-4 mt-5">
+      <div class="container text-center text-muted small">ArtChain — Marketplace demonstrating provenance and ownership tracking via a simple blockchain.</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm p-4">
+      <h3>Artwork Registered</h3>
+      <p class="small text-muted">Certificate ID: <span class="mono">{{ block.artwork_hash }}</span></p>
+      <div class="mb-3">
+        <label class="form-label">Owner Private Key (keep this secret)</label>
+        <textarea class="form-control mono" rows="8">{{ private_key }}</textarea>
+        <div class="form-text">Save this private key securely. Use it to authorize transfers.</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Owner Public Key</label>
+        <textarea class="form-control mono" rows="6">{{ public_key }}</textarea>
+      </div>
+      <a class="btn btn-primary" href="/market">Go to Marketplace</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
